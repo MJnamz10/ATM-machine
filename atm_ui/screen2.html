@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"> 
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NanoCash – Pin Entry</title>
+    <link rel="stylesheet" href="screen2.css">
+  </head>
+  <body>
+    <h1 class="h1-position">NanoCa<span class="S-color">s</span>h</h1>
+    <h2 class="h2-position">Pin Entry</h2>
+    <h3 class="h3-position">Please enter your 4-digit PIN.</h3>
+    <h4 class="h4-position">Waiting for Pin...</h4>
+    <p class="p1-position">Use the number keys below to type your PIN — each <br>
+    digit will show as '*' for security. Press <span class="clear">CLEAR</span> to <br>
+    re-enter, <span class="enter">ENTER</span> to confirm, or <span class="cancel">CANCEL</span> to go back <br>
+    to the Welcome Screen.<br></p1>
+    <p class="p2">Keep your PIN private and make sure no one is <br>
+    watching as you type.</p2>
+
+<div class="pin-container">
+    <input type="text" maxlength="1" class="pin-box" />
+    <input type="text" maxlength="1" class="pin-box" />
+    <input type="text" maxlength="1" class="pin-box" />
+    <input type="text" maxlength="1" class="pin-box" />
+</div>
+
+  <script>
+    const inputs = document.querySelectorAll(".pin-box");
+    inputs.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+    });
+  </script>
+<div class="keypad">
+  <button class="key">1</button>
+  <button class="key">2</button>
+  <button class="key">3</button>
+  <button class="keyWords linecolor1">Cancel</button>
+  <button class="key">4</button>
+  <button class="key">5</button>
+  <button class="key">6</button>
+  <button class="keyWords linecolor2"><span class="linecolor2">Clear</span></button>
+  <button class="key">7</button>
+  <button class="key">8</button>
+  <button class="key">9</button>
+  <button class="keyWords linecolor3"><span class="linecolor3">Enter</span></button>
+  <div class="empty"></div>
+  <button class="key">0</button>
+  <div class="empty"></div>
+  <div class="emptyWord"></div>
+</div>
+
+ <script>
+    const keys = document.querySelectorAll('.key');
+    const input = document.querySelectorAll('.pin-box');
+    let current = 0;
+
+    keys.forEach(key => {
+      key.addEventListener('click', () => {
+        const value = key.textContent;
+
+        if (value === 'C') {
+          // Clear all input
+          inputs.forEach(input => input.value = '');
+          current = 0;
+        } else if (value === '⏎') {
+          alert('PIN Entered: ' + Array.from(inputs).map(i => i.value).join(''));
+        } else if (current < inputs.length) {
+          inputs[current].value = value;
+          current++;
+        }
+      });
+    });
+  </script>
+
+
+
+
+
+
+
+  </body>
+</html>
