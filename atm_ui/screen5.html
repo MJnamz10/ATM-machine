@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"> 
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NanoCash</title>
+    <link rel="stylesheet" href="css\screen5.css">
+    <link rel="stylesheet" href="css\confirmwithdraw.css">
+
+  </head>
+  <body>
+    <h1 class="h1-position">NanoCa<span class="S-color">s</span>h</h1>
+    <h2 class="h2-position">Cash Withdrawal</h2>
+    <h3 class="h3-position">Enter Withdrawal Amount</h3>
+    <p class="p1-position">Use the keypad beside to enter the amount<br>
+    you wish to withdraw. Minimum ₱100,<br>
+    maximum ₱20,000 with only multiples of ₱100<br>
+    allowed.<br></p1>
+    <p class="p2">Press CLEAR to correct, ENTER to confirm, <br>
+    or CANCEL to go back to Main Menu.</p2>
+
+<div class="amount-container">
+     <span class="prefix">PHP</span>
+    <input 
+    type="text" 
+    class="amount-box" 
+    placeholder="0.00" 
+    oninput="this.value = this.value.replace(/[^0-9.]/g, '');"
+  />
+</div>
+
+  
+<div class="keypad">
+  <button class="key">1</button>
+  <button class="key">2</button>
+  <button class="key">3</button>
+  <button class="keyWords cancel">Cancel</button>
+  <button class="key">4</button>
+  <button class="key">5</button>
+  <button class="key">6</button>
+  <button class="keyWords clear"><span class="clear">Clear</span></button>
+  <button class="key">7</button>
+  <button class="key">8</button>
+  <button class="key">9</button>
+  <button class="keyWords enter"><span class="enter">Enter</span></button>
+  <div class="empty"></div>
+  <button class="key">0</button>
+  <div class="empty"></div>
+  <div class="emptyWord"></div>
+</div>
+<div id="confirmModal" class="popup-modal">
+  <div class="popup-content">
+    <h2 class="text1">Confirmation</h2>
+    <p id="confirmAmount" class="popup-text"></p>
+    <div class="confirm-buttons">
+      <button class="buttons" id="confirmBtn">YES</button>
+      <button class="buttons" id="cancelModalBtn">NO</button>
+    </div>
+  </div>
+</div>
+
+ <script type="module" src="js/screen5.js"></script>
+  
+</body>
+</html>
