@@ -19,6 +19,5 @@ changePinBtn.addEventListener("click", () => {
 
 exitBtn.addEventListener("click", () => {
   // Exit can go back to login or show a goodbye screen
-  window.location.href = "index.html"; 
-  alert("Thank you for using NanoCash!");
+  window.location.href = "lastscreen.html"; 
 });

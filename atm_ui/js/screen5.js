@@ -25,7 +25,7 @@ clearBtn.addEventListener("click", () => input.value = "");
 // Cancel button
 cancelBtn.addEventListener("click", () => {
   input.value = "";
-  alert("Transaction cancelled.");
+  window.location.href = "lastscreen.html";
 });
 
 // Enter button → only show popup
