@@ -10,7 +10,7 @@ withdrawBtn.addEventListener("click", () => {
 });
 
 balanceBtn.addEventListener("click", () => {
-  window.location.href = "balance.html";
+  window.location.href = "balanceinquiry.html";
 });
 
 changePinBtn.addEventListener("click", () => {
